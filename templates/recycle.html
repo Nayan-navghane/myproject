@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Recycle Bin - School Management System{% endblock %}
+
+{% block content %}
+<h1>Recycle Bin</h1>
+
+<!-- Recycle Items Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Table</th>
+            <th>Record ID</th>
+            <th>Deleted At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.table_name }}</td>
+            <td>{{ item.record_id }}</td>
+            <td>{{ item.deleted_at }}</td>
+            <td>
+                <a href="{{ url_for('restore_item', item_id=item.id) }}" class="btn-small btn-success">Restore</a>
+                <a href="#" class="btn-small btn-danger" onclick="return confirm('Permanent delete?')">Permanent Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Recycle bin is empty.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

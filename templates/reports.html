@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Report Cards - School Management System{% endblock %}
+
+{% block content %}
+<h1>Report Card Generation</h1>
+
+<!-- Reports Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Term</th>
+            <th>Date Issued</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.id }}</td>
+            <td>{{ report.name }}</td>
+            <td>{{ report.term }}</td>
+            <td>{{ report.date_issued }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Print</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No report cards generated.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>To generate a report card, select a student from the students page.</p>
+{% endblock %}

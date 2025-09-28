@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admissions - School Management System{% endblock %}
+
+{% block content %}
+<h1>New Admissions</h1>
+
+<!-- Add Admission Button -->
+<a href="{{ url_for('add_admission') }}" class="btn-add">Add New Admission</a>
+
+<!-- Admissions Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Parent Name</th>
+            <th>Grade</th>
+            <th>Application Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for admission in admissions %}
+        <tr>
+            <td>{{ admission.id }}</td>
+            <td>{{ admission.student_name }}</td>
+            <td>{{ admission.parent_name }}</td>
+            <td>{{ admission.grade }}</td>
+            <td>{{ admission.application_date }}</td>
+            <td>{{ admission.status }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Edit</a>
+                <a href="#" class="btn-small btn-danger" onclick="return confirm('Move to recycle bin?')">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No admissions found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

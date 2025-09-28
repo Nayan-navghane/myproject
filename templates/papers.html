@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Papers - School Management System{% endblock %}
+
+{% block content %}
+<h1>Paper Creation</h1>
+
+<!-- Add Paper Button -->
+<a href="{{ url_for('add_paper') }}" class="btn-add">Create New Paper</a>
+
+<!-- Papers Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Subject</th>
+            <th>Class Grade</th>
+            <th>Exam Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for paper in papers %}
+        <tr>
+            <td>{{ paper.id }}</td>
+            <td>{{ paper.subject }}</td>
+            <td>{{ paper.class_grade }}</td>
+            <td>{{ paper.exam_date }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Edit</a>
+                <a href="#" class="btn-small btn-danger" onclick="return confirm('Move to recycle bin?')">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No papers created.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Add Teacher - School Management System{% endblock %}
+
+{% block content %}
+<h1>Add New Teacher</h1>
+
+<form method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="employee_id">Employee ID:</label>
+    <input type="text" id="employee_id" name="employee_id" required>
+
+    <label for="designation">Designation:</label>
+    <select id="designation" name="designation" required>
+        <option value="">Select Designation</option>
+        <option value="Principal">Principal</option>
+        <option value="Vice Principal">Vice Principal</option>
+        <option value="HOD">Head of Department</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Clerk">Clerk</option>
+    </select>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" name="phone">
+
+    <label for="department">Department:</label>
+    <input type="text" id="department" name="department">
+
+    <label for="join_date">Join Date:</label>
+    <input type="date" id="join_date" name="join_date" required>
+
+    <input type="submit" value="Add Teacher">
+</form>
+
+<a href="{{ url_for('teachers') }}">Back to Teachers</a>
+{% endblock %}

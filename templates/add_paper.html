@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Create Paper - School Management System{% endblock %}
+
+{% block content %}
+<h1>Create New Paper</h1>
+
+<form method="POST">
+    <label for="subject">Subject:</label>
+    <input type="text" id="subject" name="subject" required>
+
+    <label for="class_grade">Class Grade:</label>
+    <select id="class_grade" name="class_grade" required>
+        <option value="">Select Grade</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+    </select>
+
+    <label for="exam_date">Exam Date:</label>
+    <input type="date" id="exam_date" name="exam_date" required>
+
+    <label for="questions">Questions:</label>
+    <textarea id="questions" name="questions" rows="10" placeholder="Enter questions here..."></textarea>
+
+    <input type="submit" value="Create Paper">
+</form>
+
+<a href="{{ url_for('papers') }}">Back to Papers</a>
+{% endblock %}

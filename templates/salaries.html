@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Salary Management - School Management System{% endblock %}
+
+{% block content %}
+<h1>Salary Management</h1>
+
+<!-- Salaries Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Teacher Name</th>
+            <th>Month</th>
+            <th>Base Salary</th>
+            <th>Allowances</th>
+            <th>Deductions</th>
+            <th>Net Salary</th>
+            <th>Payment Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for salary in salaries %}
+        <tr>
+            <td>{{ salary.id }}</td>
+            <td>{{ salary.name }}</td>
+            <td>{{ salary.month }}</td>
+            <td>₹{{ salary.base_salary }}</td>
+            <td>₹{{ salary.allowances }}</td>
+            <td>₹{{ salary.deductions }}</td>
+            <td>₹{{ salary.net_salary }}</td>
+            <td>{{ salary.payment_date }}</td>
+            <td>{{ salary.status }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Edit</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="10">No salary records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>To process salaries, select a teacher from the teachers page.</p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Report Card - School Management System{% endblock %}
+
+{% block content %}
+<h1>Generate Report Card for Student ID: {{ student_id }}</h1>
+
+<form method="POST">
+    <label for="term">Term:</label>
+    <input type="text" id="term" name="term" required>
+
+    <label for="subjects">Subjects:</label>
+    <textarea id="subjects" name="subjects" rows="3" placeholder="List of subjects"></textarea>
+
+    <label for="grades">Grades:</label>
+    <textarea id="grades" name="grades" rows="3" placeholder="Grades for each subject"></textarea>
+
+    <label for="comments">Comments:</label>
+    <textarea id="comments" name="comments" rows="3" placeholder="Teacher comments"></textarea>
+
+    <input type="submit" value="Generate Report Card">
+</form>
+
+<a href="{{ url_for('reports') }}">Back to Reports</a>
+{% endblock %}

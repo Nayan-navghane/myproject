@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Add Admission - School Management System{% endblock %}
+
+{% block content %}
+<h1>Add New Admission Application</h1>
+
+<form method="POST">
+    <label for="student_name">Student Name:</label>
+    <input type="text" id="student_name" name="student_name" required>
+
+    <label for="parent_name">Parent Name:</label>
+    <input type="text" id="parent_name" name="parent_name" required>
+
+    <label for="grade">Grade:</label>
+    <select id="grade" name="grade" required>
+        <option value="">Select Grade</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+    </select>
+
+    <label for="application_date">Application Date:</label>
+    <input type="date" id="application_date" name="application_date" required>
+
+    <input type="submit" value="Submit Application">
+</form>
+
+<a href="{{ url_for('admissions') }}">Back to Admissions</a>
+{% endblock %}

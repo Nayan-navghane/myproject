@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Add Staff - School Management System{% endblock %}
+
+{% block content %}
+<h1>Add New Staff Member</h1>
+
+<form method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="role">Role:</label>
+    <select id="role" name="role" required>
+        <option value="">Select Role</option>
+        <option value="Principal">Principal</option>
+        <option value="Vice Principal">Vice Principal</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Clerk">Clerk</option>
+        <option value="Librarian">Librarian</option>
+        <option value="Maintenance">Maintenance</option>
+    </select>
+
+    <label for="contact">Contact:</label>
+    <input type="text" id="contact" name="contact" required>
+
+    <label for="salary_scale">Salary Scale:</label>
+    <input type="text" id="salary_scale" name="salary_scale" placeholder="e.g., 50000-60000">
+
+    <input type="submit" value="Add Staff">
+</form>
+
+<a href="{{ url_for('staff') }}">Back to Staff Register</a>
+{% endblock %}

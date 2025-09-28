@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Fees Register - School Management System{% endblock %}
+
+{% block content %}
+<h1>Fees Register</h1>
+
+<h2>Total Pending Fees: ₹{{ "%.2f"|format(total_pending) }}</h2>
+
+<!-- Fees Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Fee Type</th>
+            <th>Amount</th>
+            <th>Paid Amount</th>
+            <th>Due Date</th>
+            <th>Payment Date</th>
+            <th>Method</th>
+            <th>Receipt Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee.id }}</td>
+            <td>{{ fee.name }}</td>
+            <td>{{ fee.fee_type }}</td>
+            <td>₹{{ fee.amount }}</td>
+            <td>₹{{ fee.paid_amount or 0 }}</td>
+            <td>{{ fee.due_date }}</td>
+            <td>{{ fee.payment_date or 'Pending' }}</td>
+            <td>{{ fee.method or 'N/A' }}</td>
+            <td>{{ fee.receipt_number or 'N/A' }}</td>
+            <td>{{ fee.status }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Edit</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="11">No fee records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>To add fees, select a student from the students page.</p>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance - School Management System{% endblock %}
+
+{% block content %}
+<h1>Attendance Tracking</h1>
+
+<!-- Attendance Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for att in attendance %}
+        <tr>
+            <td>{{ att.id }}</td>
+            <td>{{ att.name }}</td>
+            <td>{{ att.date }}</td>
+            <td>{{ att.status }}</td>
+            <td>
+                <a href="#" class="btn-small">View</a>
+                <a href="#" class="btn-small">Edit</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>To mark attendance, navigate to a student's profile or use the students page.</p>
+{% endblock %}

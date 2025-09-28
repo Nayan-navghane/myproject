@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - School Management System{% endblock %}
+
+{% block content %}
+<h1>System Settings</h1>
+
+<form method="POST" action="{{ url_for('update_settings') }}">
+    <label for="school_name">School Name:</label>
+    <input type="text" id="school_name" name="school_name" value="{{ settings.get('school_name', '') }}" required>
+
+    <label for="theme">Theme:</label>
+    <select id="theme" name="theme">
+        <option value="blue" {% if settings.get('theme') == 'blue' %}selected{% endif %}>Blue</option>
+        <option value="dark" {% if settings.get('theme') == 'dark' %}selected{% endif %}>Dark</option>
+    </select>
+
+    <label for="notifications">Notifications:</label>
+    <select id="notifications" name="notifications">
+        <option value="true" {% if settings.get('notifications') == 'true' %}selected{% endif %}>Enabled</option>
+        <option value="false" {% if settings.get('notifications') == 'false' %}selected{% endif %}>Disabled</option>
+    </select>
+
+    <!-- Add more settings as needed -->
+    <label for="email_server">Email Server:</label>
+    <input type="text" id="email_server" name="email_server" value="{{ settings.get('email_server', '') }}">
+
+    <input type="submit" value="Update Settings">
+</form>
+{% endblock %}

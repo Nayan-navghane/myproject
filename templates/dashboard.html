@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - School Management System{% endblock %}
+
+{% block content %}
+<h1>Dashboard Overview</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Students</h3>
+        <div class="stat-number">{{ stats.students }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Teachers</h3>
+        <div class="stat-number">{{ stats.teachers }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Pending Admissions</h3>
+        <div class="stat-number">{{ stats.admissions }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Pending Fees (₹)</h3>
+        <div class="stat-number">{{ "%.2f"|format(stats.pending_fees) }}</div>
+    </div>
+</div>
+
+<p>Welcome to the School Management System. Use the sidebar to navigate to different modules.</p>
+{% endblock %}
